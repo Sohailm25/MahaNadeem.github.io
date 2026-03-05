@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: ["master"]
+    branches: ["main"]
   workflow_dispatch:
 
 jobs:
@@ -15,5 +15,5 @@ jobs:
     with:
       settings: "publishconf.py"
       requirements: "-r requirements.txt"
-      siteurl: "https://sohailmo.ai"
-      feed_domain: "https://sohailmo.ai"
+      siteurl: "https://sohailm25.github.io/MahaNadeem.github.io"
+      feed_domain: "https://sohailm25.github.io"
