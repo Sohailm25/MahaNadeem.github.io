@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }} - {{ SITENAME }}{% endblock %}
+{% block body_class %} class="post-page"{% endblock %}
+
+{% block content %}
+<div class="back-link">
+  <a href="{{ SITEURL }}/writings/">&larr; Back to Writings</a>
+</div>
+<div class="page-header">
+  {% if article.category %}
+  <div class="article-category">{{ article.category }}</div>
+  {% endif %}
+  <h1 class="page-title">{{ article.title }}</h1>
+  <div class="page-date">{{ article.date.strftime('%Y-%m-%d') }}</div>
+</div>
+
+<div class="page-content">
+  {{ article.content }}
+</div>
+{% endblock %}

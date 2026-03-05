@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Writings - {{ SITENAME }}{% endblock %}
+{% block nav_writings %} class="active" aria-current="page"{% endblock %}
+
+{% block content %}
+{% set writings = dates|selectattr('category', 'ne', 'The Forge')|list %}
+<div class="section-header">
+  <div class="section-title">> all writings</div>
+  <span class="section-link">{{ writings|length }} piece{{ 's' if writings|length != 1 }}</span>
+</div>
+
+<div class="blog-list">
+  {% if writings %}
+  {% for article in dates %}
+  {% if article.category != 'The Forge' %}
+  <div class="blog-card">
+    <a class="card-link" href="{{ SITEURL }}/{{ article.url }}">
+      <div class="card-content">
+        <div class="card-date">{{ article.date.strftime('%Y-%m-%d') }}</div>
+        <div class="card-title">{{ article.title }}</div>
+        <div class="card-excerpt">{{ article.summary|striptags|truncate(200) }}</div>
+        <div class="card-meta" style="margin-top: var(--spacing-xs); opacity: 0.6; font-size: 0.9em;">{{ article.category }}</div>
+      </div>
+    </a>
+  </div>
+  {% endif %}
+  {% endfor %}
+  {% else %}
+  <div class="blog-card">
+    <div class="card-content">
+      <div class="card-title">No writings yet.</div>
+      <div class="card-excerpt">Maha's writings will appear here.</div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

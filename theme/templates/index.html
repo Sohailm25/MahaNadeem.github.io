@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block nav_home %} class="active" aria-current="page"{% endblock %}
+
+{% block content %}
+<div class="hero">
+  <div class="hero-wrapper">
+    <div class="hero-content">
+      <div class="hero-greeting">hi, i'm</div>
+      <h1 class="hero-name"><span class="highlight">maha</span></h1>
+      <p class="hero-bio">tech and thoughts</p>
+    </div>
+    <div class="hero-image">
+      <img src="{{ SITEURL }}/images/maha-sohail.jpg" alt="Maha Nadeem">
+    </div>
+  </div>
+</div>
+
+{% set featured_articles = articles|selectattr('featured', 'defined')|selectattr('featured')|list %}
+{% if featured_articles %}
+<div class="section-header">
+  <div class="section-title">> featured</div>
+</div>
+
+<div class="blog-list">
+  {% for article in featured_articles %}
+  <div class="blog-card">
+    <a class="card-link" href="{{ SITEURL }}/{{ article.url }}">
+      <div class="card-content">
+        <div class="card-date">{{ article.date.strftime('%Y-%m-%d') }}</div>
+        <div class="card-title">{{ article.title }}</div>
+        <div class="card-excerpt">{{ article.summary|striptags|truncate(200) }}</div>
+        <div class="card-meta" style="margin-top: var(--spacing-xs); opacity: 0.6; font-size: 0.9em;">{{ article.category }}</div>
+      </div>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div class="section-header">
+  <div class="section-title">> latest writings</div>
+  <a href="{{ SITEURL }}/writings/" class="section-link">see all writings</a>
+</div>
+
+{% set writings = articles|selectattr('category', 'ne', 'Poems')|selectattr('category', 'ne', 'The Forge')|list %}
+<div class="blog-list">
+  {% if writings %}
+  {% for article in writings[:5] %}
+  <div class="blog-card">
+    <a class="card-link" href="{{ SITEURL }}/{{ article.url }}">
+      <div class="card-content">
+        <div class="card-date">{{ article.date.strftime('%Y-%m-%d') }}</div>
+        <div class="card-title">{{ article.title }}</div>
+        <div class="card-excerpt">{{ article.summary|striptags|truncate(200) }}</div>
+      </div>
+    </a>
+  </div>
+  {% endfor %}
+  {% else %}
+  <div class="blog-card">
+    <div class="card-content">
+      <div class="card-title">No writings published yet.</div>
+      <div class="card-excerpt">This section is ready for Maha's future posts.</div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
